@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors */
+  --color-brand-primary: #FAF6F0;   /* Ivory */
+  --color-brand-secondary: #C8A45D; /* Champagne Gold */
+  --color-brand-accent: #E8C8C4;    /* Soft Blush */
+  --color-brand-text: #2B2118;      /* Deep Brown */
+  
+  /* Layout Colors */
+  --color-background: var(--color-brand-primary);
+  --color-foreground: var(--color-brand-text);
+
+  --font-serif: "Playfair Display", "Cormorant Garamond", serif;
+  --font-sans: "Inter", "Montserrat", sans-serif;
+  --font-script: var(--font-script), cursive;
+
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-sweep: sweep 1.5s ease-in-out;
+  
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes sweep {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(200%); }
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    50.1% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+}
+
+:root {
+  --background: #FAF6F0;
+  --foreground: #2B2118;
+}
+
+/* Hide default cursor for custom cursor implementation on non-touch devices */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a, button, input, select, textarea {
+    cursor: none;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Luxury Divider Element */
+.luxury-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--color-brand-secondary);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  margin: 4rem 0;
+  opacity: 0.8;
+}
+
+.luxury-divider::before,
+.luxury-divider::after {
+  content: "";
+  height: 1px;
+  width: 60px;
+  background-color: var(--color-brand-secondary);
+  opacity: 0.5;
+}
+
+/* Lenis Recommended CSS */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Luxury Inner Page Background System */
+.bg-inner-luxury {
+  background-color: var(--color-brand-primary);
+  position: relative;
+}
+
+.bg-inner-luxury::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.03;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-inner-luxury::after {
+  content: "";
+  position: absolute;
+  top: 10%;
+  right: -10%;
+  width: 800px;
+  height: 800px;
+  background-image: url("https://www.svgrepo.com/show/339233/floral-leaf-2.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 0;
+}
